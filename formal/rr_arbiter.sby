@@ -1,0 +1,35 @@
+[tasks]
+prove
+bmc
+cover
+bug
+bug_safety
+
+[options]
+prove: mode prove
+prove: depth 20
+bmc:   mode bmc
+bmc:   depth 30
+cover: mode cover
+cover: depth 25
+bug:   mode bmc
+bug:   depth 20
+bug:   expect fail
+# the SAME broken design, with the liveness property compiled out: if this
+# passes, the bug is invisible to every safety property, which is the point
+bug_safety: mode prove
+bug_safety: depth 20
+
+[engines]
+smtbmc z3
+
+[script]
+verilog_defines -DFORMAL
+bug: verilog_defines -DINJECT_BUG
+bug_safety: verilog_defines -DINJECT_BUG -DNO_LIVENESS
+read -formal -I. rr_arbiter.sv
+prep -top rr_arbiter
+
+[files]
+../rtl/rr_arbiter.sv
+rr_arbiter_props.svh

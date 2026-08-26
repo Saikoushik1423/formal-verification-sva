@@ -1,0 +1,54 @@
+SBY 22:05:04 [axil_slave_prove] Removing directory '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_prove'.
+SBY 22:05:04 [axil_slave_prove] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/../rtl/axil_slave.sv' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_prove/src/axil_slave.sv'.
+SBY 22:05:04 [axil_slave_prove] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_props.svh' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_prove/src/axil_slave_props.svh'.
+SBY 22:05:04 [axil_slave_prove] engine_0: abc pdr
+SBY 22:05:04 [axil_slave_prove] base: starting process "cd axil_slave_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 22:05:04 [axil_slave_prove] base: finished (returncode=0)
+SBY 22:05:04 [axil_slave_prove] prep: starting process "cd axil_slave_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 22:05:04 [axil_slave_prove] prep: finished (returncode=0)
+SBY 22:05:04 [axil_slave_prove] aig: starting process "cd axil_slave_prove/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 22:05:04 [axil_slave_prove] aig: finished (returncode=0)
+SBY 22:05:04 [axil_slave_prove] engine_0: starting process "cd axil_slave_prove; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'"
+SBY 22:05:05 [axil_slave_prove] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw"
+SBY 22:05:05 [axil_slave_prove] engine_0: Warning: The last 10 outputs are interpreted as constraints.
+SBY 22:05:05 [axil_slave_prove] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 339. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 22:05:05 [axil_slave_prove] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 22:05:05 [axil_slave_prove] engine_0: 1 : 0 2                                                                 1     2      0.00 sec  T/O =  0  PRV =  0
+SBY 22:05:05 [axil_slave_prove] engine_0: 2 : 0 13 64                                                             3    55      0.01 sec  T/O =  0  PRV =  0
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 2 in frame 2.
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 7 in frame 2.
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 10 in frame 2.
+SBY 22:05:05 [axil_slave_prove] engine_0: 3 : 0 15 25 76 ~46                                                       4    93      0.04 sec  T/O =  0  PRV =  3
+SBY 22:05:05 [axil_slave_prove] engine_0: 3 : 0 15 25 107 ~46                                                      2   102      0.05 sec  T/O =  0  PRV =  3
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 3 in frame 3.
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 9 in frame 3.
+SBY 22:05:05 [axil_slave_prove] engine_0: 4 : 0 13 9 7 32 ~139                                                     3   102      0.06 sec  T/O =  0  PRV =  5
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 0 in frame 4.
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 4 in frame 4.
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 6 in frame 4.
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 8 in frame 4.
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 11 in frame 4.
+SBY 22:05:05 [axil_slave_prove] engine_0: 5 : 0 13 9 7 3 4 ~167                                                    2   102      0.07 sec  T/O =  0  PRV = 10
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 1 in frame 5.
+SBY 22:05:05 [axil_slave_prove] engine_0: Proved output 5 in frame 5.
+SBY 22:05:05 [axil_slave_prove] engine_0: 6 : 0 13 9 7 2 0 -1 ~172                                                   0   102      0.07 sec  T/O =  0  PRV = 12
+SBY 22:05:05 [axil_slave_prove] engine_0: Block =   28  Oblig =   394  Clause =   220  Call =  1820 (sat=63.4%)  Cex =   0  Start =   4
+SBY 22:05:05 [axil_slave_prove] engine_0: SAT solving =     0.03 sec ( 42.46 %)
+SBY 22:05:05 [axil_slave_prove] engine_0: unsat     =     0.00 sec (  3.33 %)
+SBY 22:05:05 [axil_slave_prove] engine_0: sat       =     0.03 sec ( 39.13 %)
+SBY 22:05:05 [axil_slave_prove] engine_0: Generalize  =     0.04 sec ( 45.36 %)
+SBY 22:05:05 [axil_slave_prove] engine_0: Push clause =     0.00 sec (  5.55 %)
+SBY 22:05:05 [axil_slave_prove] engine_0: Ternary sim =     0.01 sec (  6.84 %)
+SBY 22:05:05 [axil_slave_prove] engine_0: Containment =     0.00 sec (  0.27 %)
+SBY 22:05:05 [axil_slave_prove] engine_0: CNF compute =     0.00 sec (  4.52 %)
+SBY 22:05:05 [axil_slave_prove] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY 22:05:05 [axil_slave_prove] engine_0: TOTAL       =     0.08 sec (100.00 %)
+SBY 22:05:05 [axil_slave_prove] engine_0: Property proved.  Time =     0.08 sec
+SBY 22:05:05 [axil_slave_prove] engine_0: Counter-example is not available.
+SBY 22:05:05 [axil_slave_prove] engine_0: finished (returncode=0)
+SBY 22:05:05 [axil_slave_prove] engine_0: Status returned by engine: PASS
+SBY 22:05:05 [axil_slave_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:05:05 [axil_slave_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:05:05 [axil_slave_prove] summary: engine_0 (abc pdr) returned PASS
+SBY 22:05:05 [axil_slave_prove] summary: engine_0 did not produce any traces
+SBY 22:05:05 [axil_slave_prove] DONE (PASS, rc=0)

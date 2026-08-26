@@ -1,0 +1,628 @@
+=== rr_arbiter / prove ===
+SBY  6:13:24 [rr_arbiter_prove] Removing directory '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_prove'.
+SBY  6:13:24 [rr_arbiter_prove] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/../rtl/rr_arbiter.sv' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_prove/src/rr_arbiter.sv'.
+SBY  6:13:24 [rr_arbiter_prove] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_props.svh' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_prove/src/rr_arbiter_props.svh'.
+SBY  6:13:24 [rr_arbiter_prove] engine_0: smtbmc z3
+SBY  6:13:24 [rr_arbiter_prove] base: starting process "cd rr_arbiter_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:13:24 [rr_arbiter_prove] base: finished (returncode=0)
+SBY  6:13:24 [rr_arbiter_prove] prep: starting process "cd rr_arbiter_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:13:24 [rr_arbiter_prove] prep: finished (returncode=0)
+SBY  6:13:24 [rr_arbiter_prove] smt2: starting process "cd rr_arbiter_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:13:24 [rr_arbiter_prove] smt2: finished (returncode=0)
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: starting process "cd rr_arbiter_prove; yosys-smtbmc -s z3 --presat --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: starting process "cd rr_arbiter_prove; yosys-smtbmc -s z3 --presat -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: ##   0:00:00  Solver: z3
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: ##   0:00:00  Trying induction in step 17..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: ##   0:00:00  Trying induction in step 16..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: ##   0:00:00  Trying induction in step 15..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: finished (returncode=0)
+SBY  6:13:24 [rr_arbiter_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY  6:13:24 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY  6:13:25 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY  6:13:25 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY  6:13:25 [rr_arbiter_prove] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  6:13:25 [rr_arbiter_prove] engine_0.basecase: finished (returncode=0)
+SBY  6:13:25 [rr_arbiter_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  6:13:25 [rr_arbiter_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:25 [rr_arbiter_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:25 [rr_arbiter_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY  6:13:25 [rr_arbiter_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY  6:13:25 [rr_arbiter_prove] summary: engine_0 did not produce any traces
+SBY  6:13:25 [rr_arbiter_prove] summary: successful proof by k-induction.
+SBY  6:13:25 [rr_arbiter_prove] DONE (PASS, rc=0)
+=== rr_arbiter / bmc ===
+SBY  6:13:25 [rr_arbiter_bmc] Removing directory '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_bmc'.
+SBY  6:13:25 [rr_arbiter_bmc] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/../rtl/rr_arbiter.sv' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_bmc/src/rr_arbiter.sv'.
+SBY  6:13:25 [rr_arbiter_bmc] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_props.svh' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_bmc/src/rr_arbiter_props.svh'.
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: smtbmc z3
+SBY  6:13:25 [rr_arbiter_bmc] base: starting process "cd rr_arbiter_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:13:25 [rr_arbiter_bmc] base: finished (returncode=0)
+SBY  6:13:25 [rr_arbiter_bmc] prep: starting process "cd rr_arbiter_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:13:25 [rr_arbiter_bmc] prep: finished (returncode=0)
+SBY  6:13:25 [rr_arbiter_bmc] smt2: starting process "cd rr_arbiter_bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:13:25 [rr_arbiter_bmc] smt2: finished (returncode=0)
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: starting process "cd rr_arbiter_bmc; yosys-smtbmc -s z3 --presat --noprogress -t 30  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Solver: z3
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 18..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 18..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 19..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 19..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 20..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 20..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 21..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 21..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 22..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 22..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 23..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 23..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 24..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 24..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 25..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 25..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 26..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 26..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 27..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 27..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 28..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 28..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assumptions in step 29..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Checking assertions in step 29..
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: ##   0:00:00  Status: passed
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: finished (returncode=0)
+SBY  6:13:25 [rr_arbiter_bmc] engine_0: Status returned by engine: pass
+SBY  6:13:25 [rr_arbiter_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:25 [rr_arbiter_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:25 [rr_arbiter_bmc] summary: engine_0 (smtbmc z3) returned pass
+SBY  6:13:25 [rr_arbiter_bmc] summary: engine_0 did not produce any traces
+SBY  6:13:25 [rr_arbiter_bmc] DONE (PASS, rc=0)
+=== rr_arbiter / cover ===
+SBY  6:13:25 [rr_arbiter_cover] Removing directory '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_cover'.
+SBY  6:13:25 [rr_arbiter_cover] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/../rtl/rr_arbiter.sv' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_cover/src/rr_arbiter.sv'.
+SBY  6:13:25 [rr_arbiter_cover] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_props.svh' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/rr_arbiter_cover/src/rr_arbiter_props.svh'.
+SBY  6:13:25 [rr_arbiter_cover] engine_0: smtbmc z3
+SBY  6:13:25 [rr_arbiter_cover] base: starting process "cd rr_arbiter_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:13:25 [rr_arbiter_cover] base: finished (returncode=0)
+SBY  6:13:25 [rr_arbiter_cover] prep: starting process "cd rr_arbiter_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:13:25 [rr_arbiter_cover] prep: finished (returncode=0)
+SBY  6:13:25 [rr_arbiter_cover] smt2: starting process "cd rr_arbiter_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:13:25 [rr_arbiter_cover] smt2: finished (returncode=0)
+SBY  6:13:25 [rr_arbiter_cover] engine_0: starting process "cd rr_arbiter_cover; yosys-smtbmc -s z3 --presat -c --noprogress -t 25  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Solver: z3
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at rr_arbiter: c_tracked_granted
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at rr_arbiter: c_all_requesting
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Reached cover statement in step 5 at rr_arbiter: c_max_wait
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  6:13:25 [rr_arbiter_cover] engine_0: ##   0:00:00  Status: passed
+SBY  6:13:25 [rr_arbiter_cover] engine_0: finished (returncode=0)
+SBY  6:13:25 [rr_arbiter_cover] engine_0: Status returned by engine: pass
+SBY  6:13:25 [rr_arbiter_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:25 [rr_arbiter_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:25 [rr_arbiter_cover] summary: engine_0 (smtbmc z3) returned pass
+SBY  6:13:25 [rr_arbiter_cover] summary: cover trace: rr_arbiter_cover/engine_0/trace0.vcd
+SBY  6:13:25 [rr_arbiter_cover] summary:   reached cover statement rr_arbiter.c_tracked_granted at rr_arbiter_props.svh:43.9-43.51 step 2
+SBY  6:13:25 [rr_arbiter_cover] summary: cover trace: rr_arbiter_cover/engine_0/trace1.vcd
+SBY  6:13:25 [rr_arbiter_cover] summary:   reached cover statement rr_arbiter.c_all_requesting at rr_arbiter_props.svh:44.9-44.41 step 2
+SBY  6:13:25 [rr_arbiter_cover] summary: cover trace: rr_arbiter_cover/engine_0/trace2.vcd
+SBY  6:13:25 [rr_arbiter_cover] summary:   reached cover statement rr_arbiter.c_max_wait at rr_arbiter_props.svh:45.9-45.58 step 5
+SBY  6:13:25 [rr_arbiter_cover] DONE (PASS, rc=0)
+=== sync_fifo / prove ===
+SBY  6:13:25 [sync_fifo_prove] Removing directory '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_prove'.
+SBY  6:13:25 [sync_fifo_prove] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/../rtl/sync_fifo.sv' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_prove/src/sync_fifo.sv'.
+SBY  6:13:25 [sync_fifo_prove] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_props.svh' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_prove/src/sync_fifo_props.svh'.
+SBY  6:13:25 [sync_fifo_prove] engine_0: smtbmc z3
+SBY  6:13:25 [sync_fifo_prove] base: starting process "cd sync_fifo_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:13:25 [sync_fifo_prove] base: finished (returncode=0)
+SBY  6:13:25 [sync_fifo_prove] prep: starting process "cd sync_fifo_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:13:25 [sync_fifo_prove] prep: finished (returncode=0)
+SBY  6:13:25 [sync_fifo_prove] smt2: starting process "cd sync_fifo_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:13:25 [sync_fifo_prove] smt2: finished (returncode=0)
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: starting process "cd sync_fifo_prove; yosys-smtbmc -s z3 --presat --noprogress -t 25  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  6:13:25 [sync_fifo_prove] engine_0.induction: starting process "cd sync_fifo_prove; yosys-smtbmc -s z3 --presat -i --noprogress -t 25  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY  6:13:25 [sync_fifo_prove] engine_0.induction: ##   0:00:00  Solver: z3
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  6:13:25 [sync_fifo_prove] engine_0.induction: ##   0:00:00  Trying induction in step 25..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  6:13:25 [sync_fifo_prove] engine_0.induction: ##   0:00:00  Trying induction in step 24..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  6:13:25 [sync_fifo_prove] engine_0.induction: ##   0:00:00  Trying induction in step 23..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY  6:13:25 [sync_fifo_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  6:13:25 [sync_fifo_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY  6:13:25 [sync_fifo_prove] engine_0.induction: finished (returncode=0)
+SBY  6:13:25 [sync_fifo_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY  6:13:25 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 17..
+SBY  6:13:26 [sync_fifo_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 18..
+SBY  6:13:27 [sync_fifo_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 18..
+SBY  6:13:27 [sync_fifo_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 19..
+SBY  6:13:27 [sync_fifo_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 19..
+SBY  6:13:27 [sync_fifo_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 20..
+SBY  6:13:27 [sync_fifo_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 20..
+SBY  6:13:27 [sync_fifo_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 21..
+SBY  6:13:27 [sync_fifo_prove] engine_0.basecase: ##   0:00:02  Checking assertions in step 21..
+SBY  6:13:28 [sync_fifo_prove] engine_0.basecase: ##   0:00:02  Checking assumptions in step 22..
+SBY  6:13:28 [sync_fifo_prove] engine_0.basecase: ##   0:00:02  Checking assertions in step 22..
+SBY  6:13:28 [sync_fifo_prove] engine_0.basecase: ##   0:00:02  Checking assumptions in step 23..
+SBY  6:13:28 [sync_fifo_prove] engine_0.basecase: ##   0:00:02  Checking assertions in step 23..
+SBY  6:13:28 [sync_fifo_prove] engine_0.basecase: ##   0:00:03  Checking assumptions in step 24..
+SBY  6:13:29 [sync_fifo_prove] engine_0.basecase: ##   0:00:03  Checking assertions in step 24..
+SBY  6:13:29 [sync_fifo_prove] engine_0.basecase: ##   0:00:03  Status: passed
+SBY  6:13:29 [sync_fifo_prove] engine_0.basecase: finished (returncode=0)
+SBY  6:13:29 [sync_fifo_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  6:13:29 [sync_fifo_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY  6:13:29 [sync_fifo_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY  6:13:29 [sync_fifo_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY  6:13:29 [sync_fifo_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY  6:13:29 [sync_fifo_prove] summary: engine_0 did not produce any traces
+SBY  6:13:29 [sync_fifo_prove] summary: successful proof by k-induction.
+SBY  6:13:29 [sync_fifo_prove] DONE (PASS, rc=0)
+=== sync_fifo / bmc ===
+SBY  6:13:29 [sync_fifo_bmc] Removing directory '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_bmc'.
+SBY  6:13:29 [sync_fifo_bmc] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/../rtl/sync_fifo.sv' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_bmc/src/sync_fifo.sv'.
+SBY  6:13:29 [sync_fifo_bmc] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_props.svh' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_bmc/src/sync_fifo_props.svh'.
+SBY  6:13:29 [sync_fifo_bmc] engine_0: smtbmc z3
+SBY  6:13:29 [sync_fifo_bmc] base: starting process "cd sync_fifo_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:13:29 [sync_fifo_bmc] base: finished (returncode=0)
+SBY  6:13:29 [sync_fifo_bmc] prep: starting process "cd sync_fifo_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:13:29 [sync_fifo_bmc] prep: finished (returncode=0)
+SBY  6:13:29 [sync_fifo_bmc] smt2: starting process "cd sync_fifo_bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:13:29 [sync_fifo_bmc] smt2: finished (returncode=0)
+SBY  6:13:29 [sync_fifo_bmc] engine_0: starting process "cd sync_fifo_bmc; yosys-smtbmc -s z3 --presat --noprogress -t 30  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Solver: z3
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY  6:13:29 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:01  Checking assertions in step 17..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:01  Checking assumptions in step 18..
+SBY  6:13:30 [sync_fifo_bmc] engine_0: ##   0:00:01  Checking assertions in step 18..
+SBY  6:13:31 [sync_fifo_bmc] engine_0: ##   0:00:01  Checking assumptions in step 19..
+SBY  6:13:31 [sync_fifo_bmc] engine_0: ##   0:00:01  Checking assertions in step 19..
+SBY  6:13:31 [sync_fifo_bmc] engine_0: ##   0:00:01  Checking assumptions in step 20..
+SBY  6:13:31 [sync_fifo_bmc] engine_0: ##   0:00:01  Checking assertions in step 20..
+SBY  6:13:31 [sync_fifo_bmc] engine_0: ##   0:00:01  Checking assumptions in step 21..
+SBY  6:13:31 [sync_fifo_bmc] engine_0: ##   0:00:02  Checking assertions in step 21..
+SBY  6:13:32 [sync_fifo_bmc] engine_0: ##   0:00:02  Checking assumptions in step 22..
+SBY  6:13:32 [sync_fifo_bmc] engine_0: ##   0:00:02  Checking assertions in step 22..
+SBY  6:13:32 [sync_fifo_bmc] engine_0: ##   0:00:02  Checking assumptions in step 23..
+SBY  6:13:32 [sync_fifo_bmc] engine_0: ##   0:00:03  Checking assertions in step 23..
+SBY  6:13:32 [sync_fifo_bmc] engine_0: ##   0:00:03  Checking assumptions in step 24..
+SBY  6:13:33 [sync_fifo_bmc] engine_0: ##   0:00:03  Checking assertions in step 24..
+SBY  6:13:33 [sync_fifo_bmc] engine_0: ##   0:00:03  Checking assumptions in step 25..
+SBY  6:13:33 [sync_fifo_bmc] engine_0: ##   0:00:04  Checking assertions in step 25..
+SBY  6:13:34 [sync_fifo_bmc] engine_0: ##   0:00:04  Checking assumptions in step 26..
+SBY  6:13:34 [sync_fifo_bmc] engine_0: ##   0:00:05  Checking assertions in step 26..
+SBY  6:13:34 [sync_fifo_bmc] engine_0: ##   0:00:05  Checking assumptions in step 27..
+SBY  6:13:35 [sync_fifo_bmc] engine_0: ##   0:00:05  Checking assertions in step 27..
+SBY  6:13:35 [sync_fifo_bmc] engine_0: ##   0:00:05  Checking assumptions in step 28..
+SBY  6:13:36 [sync_fifo_bmc] engine_0: ##   0:00:06  Checking assertions in step 28..
+SBY  6:13:36 [sync_fifo_bmc] engine_0: ##   0:00:06  Checking assumptions in step 29..
+SBY  6:13:37 [sync_fifo_bmc] engine_0: ##   0:00:07  Checking assertions in step 29..
+SBY  6:13:37 [sync_fifo_bmc] engine_0: ##   0:00:07  Status: passed
+SBY  6:13:37 [sync_fifo_bmc] engine_0: finished (returncode=0)
+SBY  6:13:37 [sync_fifo_bmc] engine_0: Status returned by engine: pass
+SBY  6:13:37 [sync_fifo_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:07 (7)
+SBY  6:13:37 [sync_fifo_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:07 (7)
+SBY  6:13:37 [sync_fifo_bmc] summary: engine_0 (smtbmc z3) returned pass
+SBY  6:13:37 [sync_fifo_bmc] summary: engine_0 did not produce any traces
+SBY  6:13:37 [sync_fifo_bmc] DONE (PASS, rc=0)
+=== sync_fifo / cover ===
+SBY  6:13:37 [sync_fifo_cover] Removing directory '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_cover'.
+SBY  6:13:37 [sync_fifo_cover] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/../rtl/sync_fifo.sv' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_cover/src/sync_fifo.sv'.
+SBY  6:13:37 [sync_fifo_cover] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_props.svh' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/sync_fifo_cover/src/sync_fifo_props.svh'.
+SBY  6:13:37 [sync_fifo_cover] engine_0: smtbmc z3
+SBY  6:13:37 [sync_fifo_cover] base: starting process "cd sync_fifo_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:13:37 [sync_fifo_cover] base: finished (returncode=0)
+SBY  6:13:37 [sync_fifo_cover] prep: starting process "cd sync_fifo_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:13:37 [sync_fifo_cover] prep: finished (returncode=0)
+SBY  6:13:37 [sync_fifo_cover] smt2: starting process "cd sync_fifo_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:13:37 [sync_fifo_cover] smt2: finished (returncode=0)
+SBY  6:13:37 [sync_fifo_cover] engine_0: starting process "cd sync_fifo_cover; yosys-smtbmc -s z3 --presat -c --noprogress -t 25  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Solver: z3
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at sync_fifo: c_drain_empty
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at sync_fifo: c_simul_rw
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at sync_fifo: c_tracked_out
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Reached cover statement in step 6 at sync_fifo: c_fill_full
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  6:13:37 [sync_fifo_cover] engine_0: ##   0:00:00  Status: passed
+SBY  6:13:37 [sync_fifo_cover] engine_0: finished (returncode=0)
+SBY  6:13:37 [sync_fifo_cover] engine_0: Status returned by engine: pass
+SBY  6:13:37 [sync_fifo_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:37 [sync_fifo_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:37 [sync_fifo_cover] summary: engine_0 (smtbmc z3) returned pass
+SBY  6:13:37 [sync_fifo_cover] summary: cover trace: sync_fifo_cover/engine_0/trace0.vcd
+SBY  6:13:37 [sync_fifo_cover] summary:   reached cover statement sync_fifo.c_drain_empty at sync_fifo_props.svh:69.9-69.55 step 2
+SBY  6:13:37 [sync_fifo_cover] summary: cover trace: sync_fifo_cover/engine_0/trace1.vcd
+SBY  6:13:37 [sync_fifo_cover] summary:   reached cover statement sync_fifo.c_simul_rw at sync_fifo_props.svh:71.9-71.63 step 3
+SBY  6:13:37 [sync_fifo_cover] summary:   reached cover statement sync_fifo.c_tracked_out at sync_fifo_props.svh:70.9-70.71 step 3
+SBY  6:13:37 [sync_fifo_cover] summary: cover trace: sync_fifo_cover/engine_0/trace2.vcd
+SBY  6:13:37 [sync_fifo_cover] summary:   reached cover statement sync_fifo.c_fill_full at sync_fifo_props.svh:68.9-68.37 step 6
+SBY  6:13:37 [sync_fifo_cover] DONE (PASS, rc=0)
+=== axil_slave / prove ===
+SBY  6:13:38 [axil_slave_prove] Removing directory '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_prove'.
+SBY  6:13:38 [axil_slave_prove] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/../rtl/axil_slave.sv' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_prove/src/axil_slave.sv'.
+SBY  6:13:38 [axil_slave_prove] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_props.svh' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_prove/src/axil_slave_props.svh'.
+SBY  6:13:38 [axil_slave_prove] engine_0: abc pdr
+SBY  6:13:38 [axil_slave_prove] base: starting process "cd axil_slave_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:13:38 [axil_slave_prove] base: finished (returncode=0)
+SBY  6:13:38 [axil_slave_prove] prep: starting process "cd axil_slave_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:13:38 [axil_slave_prove] prep: finished (returncode=0)
+SBY  6:13:38 [axil_slave_prove] aig: starting process "cd axil_slave_prove/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY  6:13:38 [axil_slave_prove] aig: finished (returncode=0)
+SBY  6:13:38 [axil_slave_prove] engine_0: starting process "cd axil_slave_prove; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'"
+SBY  6:13:38 [axil_slave_prove] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw"
+SBY  6:13:38 [axil_slave_prove] engine_0: Warning: The last 10 outputs are interpreted as constraints.
+SBY  6:13:38 [axil_slave_prove] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 339. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY  6:13:38 [axil_slave_prove] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  6:13:38 [axil_slave_prove] engine_0: 1 : 0 2                                                                 1     2      0.00 sec  T/O =  0  PRV =  0
+SBY  6:13:38 [axil_slave_prove] engine_0: 2 : 0 13 64                                                             3    55      0.01 sec  T/O =  0  PRV =  0
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 2 in frame 2.
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 7 in frame 2.
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 10 in frame 2.
+SBY  6:13:38 [axil_slave_prove] engine_0: 3 : 0 15 25 76 ~46                                                       4    93      0.04 sec  T/O =  0  PRV =  3
+SBY  6:13:38 [axil_slave_prove] engine_0: 3 : 0 15 25 107 ~46                                                      2   102      0.05 sec  T/O =  0  PRV =  3
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 3 in frame 3.
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 9 in frame 3.
+SBY  6:13:38 [axil_slave_prove] engine_0: 4 : 0 13 9 7 32 ~139                                                     3   102      0.06 sec  T/O =  0  PRV =  5
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 0 in frame 4.
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 4 in frame 4.
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 6 in frame 4.
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 8 in frame 4.
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 11 in frame 4.
+SBY  6:13:38 [axil_slave_prove] engine_0: 5 : 0 13 9 7 3 4 ~167                                                    2   102      0.07 sec  T/O =  0  PRV = 10
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 1 in frame 5.
+SBY  6:13:38 [axil_slave_prove] engine_0: Proved output 5 in frame 5.
+SBY  6:13:38 [axil_slave_prove] engine_0: 6 : 0 13 9 7 2 0 -1 ~172                                                   0   102      0.07 sec  T/O =  0  PRV = 12
+SBY  6:13:38 [axil_slave_prove] engine_0: Block =   28  Oblig =   394  Clause =   220  Call =  1820 (sat=63.4%)  Cex =   0  Start =   4
+SBY  6:13:38 [axil_slave_prove] engine_0: SAT solving =     0.03 sec ( 43.25 %)
+SBY  6:13:38 [axil_slave_prove] engine_0: unsat     =     0.00 sec (  3.51 %)
+SBY  6:13:38 [axil_slave_prove] engine_0: sat       =     0.03 sec ( 39.74 %)
+SBY  6:13:38 [axil_slave_prove] engine_0: Generalize  =     0.03 sec ( 46.02 %)
+SBY  6:13:38 [axil_slave_prove] engine_0: Push clause =     0.00 sec (  5.62 %)
+SBY  6:13:38 [axil_slave_prove] engine_0: Ternary sim =     0.01 sec (  7.06 %)
+SBY  6:13:38 [axil_slave_prove] engine_0: Containment =     0.00 sec (  0.25 %)
+SBY  6:13:38 [axil_slave_prove] engine_0: CNF compute =     0.00 sec (  4.49 %)
+SBY  6:13:38 [axil_slave_prove] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY  6:13:38 [axil_slave_prove] engine_0: TOTAL       =     0.08 sec (100.00 %)
+SBY  6:13:38 [axil_slave_prove] engine_0: Property proved.  Time =     0.08 sec
+SBY  6:13:38 [axil_slave_prove] engine_0: Counter-example is not available.
+SBY  6:13:38 [axil_slave_prove] engine_0: finished (returncode=0)
+SBY  6:13:38 [axil_slave_prove] engine_0: Status returned by engine: PASS
+SBY  6:13:38 [axil_slave_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:38 [axil_slave_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:38 [axil_slave_prove] summary: engine_0 (abc pdr) returned PASS
+SBY  6:13:38 [axil_slave_prove] summary: engine_0 did not produce any traces
+SBY  6:13:38 [axil_slave_prove] DONE (PASS, rc=0)
+=== axil_slave / bmc ===
+SBY  6:13:38 [axil_slave_bmc] Removing directory '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_bmc'.
+SBY  6:13:38 [axil_slave_bmc] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/../rtl/axil_slave.sv' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_bmc/src/axil_slave.sv'.
+SBY  6:13:38 [axil_slave_bmc] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_props.svh' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_bmc/src/axil_slave_props.svh'.
+SBY  6:13:38 [axil_slave_bmc] engine_0: smtbmc yices
+SBY  6:13:38 [axil_slave_bmc] base: starting process "cd axil_slave_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:13:38 [axil_slave_bmc] base: finished (returncode=0)
+SBY  6:13:38 [axil_slave_bmc] prep: starting process "cd axil_slave_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:13:38 [axil_slave_bmc] prep: finished (returncode=0)
+SBY  6:13:38 [axil_slave_bmc] smt2: starting process "cd axil_slave_bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:13:38 [axil_slave_bmc] smt2: finished (returncode=0)
+SBY  6:13:38 [axil_slave_bmc] engine_0: starting process "cd axil_slave_bmc; yosys-smtbmc -s yices --presat --unroll --noprogress -t 30  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Solver: yices
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY  6:13:38 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY  6:13:39 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY  6:13:39 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY  6:13:39 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY  6:13:39 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY  6:13:39 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY  6:13:39 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY  6:13:39 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assumptions in step 14..
+SBY  6:13:39 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assertions in step 14..
+SBY  6:13:40 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assumptions in step 15..
+SBY  6:13:40 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assertions in step 15..
+SBY  6:13:40 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assumptions in step 16..
+SBY  6:13:40 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assertions in step 16..
+SBY  6:13:40 [axil_slave_bmc] engine_0: ##   0:00:02  Checking assumptions in step 17..
+SBY  6:13:40 [axil_slave_bmc] engine_0: ##   0:00:02  Checking assertions in step 17..
+SBY  6:13:40 [axil_slave_bmc] engine_0: ##   0:00:02  Checking assumptions in step 18..
+SBY  6:13:41 [axil_slave_bmc] engine_0: ##   0:00:02  Checking assertions in step 18..
+SBY  6:13:41 [axil_slave_bmc] engine_0: ##   0:00:03  Checking assumptions in step 19..
+SBY  6:13:41 [axil_slave_bmc] engine_0: ##   0:00:03  Checking assertions in step 19..
+SBY  6:13:42 [axil_slave_bmc] engine_0: ##   0:00:03  Checking assumptions in step 20..
+SBY  6:13:42 [axil_slave_bmc] engine_0: ##   0:00:04  Checking assertions in step 20..
+SBY  6:13:43 [axil_slave_bmc] engine_0: ##   0:00:04  Checking assumptions in step 21..
+SBY  6:13:43 [axil_slave_bmc] engine_0: ##   0:00:05  Checking assertions in step 21..
+SBY  6:13:44 [axil_slave_bmc] engine_0: ##   0:00:05  Checking assumptions in step 22..
+SBY  6:13:44 [axil_slave_bmc] engine_0: ##   0:00:05  Checking assertions in step 22..
+SBY  6:13:44 [axil_slave_bmc] engine_0: ##   0:00:06  Checking assumptions in step 23..
+SBY  6:13:45 [axil_slave_bmc] engine_0: ##   0:00:06  Checking assertions in step 23..
+SBY  6:13:45 [axil_slave_bmc] engine_0: ##   0:00:07  Checking assumptions in step 24..
+SBY  6:13:46 [axil_slave_bmc] engine_0: ##   0:00:07  Checking assertions in step 24..
+SBY  6:13:46 [axil_slave_bmc] engine_0: ##   0:00:08  Checking assumptions in step 25..
+SBY  6:13:47 [axil_slave_bmc] engine_0: ##   0:00:08  Checking assertions in step 25..
+SBY  6:13:48 [axil_slave_bmc] engine_0: ##   0:00:09  Checking assumptions in step 26..
+SBY  6:13:48 [axil_slave_bmc] engine_0: ##   0:00:10  Checking assertions in step 26..
+SBY  6:13:49 [axil_slave_bmc] engine_0: ##   0:00:11  Checking assumptions in step 27..
+SBY  6:13:50 [axil_slave_bmc] engine_0: ##   0:00:11  Checking assertions in step 27..
+SBY  6:13:50 [axil_slave_bmc] engine_0: ##   0:00:12  Checking assumptions in step 28..
+SBY  6:13:51 [axil_slave_bmc] engine_0: ##   0:00:12  Checking assertions in step 28..
+SBY  6:13:52 [axil_slave_bmc] engine_0: ##   0:00:13  Checking assumptions in step 29..
+SBY  6:13:52 [axil_slave_bmc] engine_0: ##   0:00:14  Checking assertions in step 29..
+SBY  6:13:54 [axil_slave_bmc] engine_0: ##   0:00:15  Status: passed
+SBY  6:13:54 [axil_slave_bmc] engine_0: finished (returncode=0)
+SBY  6:13:54 [axil_slave_bmc] engine_0: Status returned by engine: pass
+SBY  6:13:54 [axil_slave_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:16 (16)
+SBY  6:13:54 [axil_slave_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:16 (16)
+SBY  6:13:54 [axil_slave_bmc] summary: engine_0 (smtbmc yices) returned pass
+SBY  6:13:54 [axil_slave_bmc] summary: engine_0 did not produce any traces
+SBY  6:13:54 [axil_slave_bmc] DONE (PASS, rc=0)
+=== axil_slave / cover ===
+SBY  6:13:54 [axil_slave_cover] Removing directory '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_cover'.
+SBY  6:13:54 [axil_slave_cover] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/../rtl/axil_slave.sv' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_cover/src/axil_slave.sv'.
+SBY  6:13:54 [axil_slave_cover] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_props.svh' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_cover/src/axil_slave_props.svh'.
+SBY  6:13:54 [axil_slave_cover] engine_0: smtbmc yices
+SBY  6:13:54 [axil_slave_cover] base: starting process "cd axil_slave_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:13:54 [axil_slave_cover] base: finished (returncode=0)
+SBY  6:13:54 [axil_slave_cover] prep: starting process "cd axil_slave_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:13:54 [axil_slave_cover] prep: finished (returncode=0)
+SBY  6:13:54 [axil_slave_cover] smt2: starting process "cd axil_slave_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:13:54 [axil_slave_cover] smt2: finished (returncode=0)
+SBY  6:13:54 [axil_slave_cover] engine_0: starting process "cd axil_slave_cover; yosys-smtbmc -s yices --presat --unroll -c --noprogress -t 40  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Solver: yices
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at axil_slave: c_read_done
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at axil_slave: c_stalled_r
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at axil_slave: c_w_before_aw
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at axil_slave: c_stalled_b
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at axil_slave: c_write_done
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace4.vcd
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace4.smtc
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at axil_slave: c_tracked_readback
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace5.vcd
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace5.smtc
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY  6:13:54 [axil_slave_cover] engine_0: ##   0:00:00  Status: passed
+SBY  6:13:54 [axil_slave_cover] engine_0: finished (returncode=0)
+SBY  6:13:54 [axil_slave_cover] engine_0: Status returned by engine: pass
+SBY  6:13:54 [axil_slave_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:54 [axil_slave_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:13:54 [axil_slave_cover] summary: engine_0 (smtbmc yices) returned pass
+SBY  6:13:54 [axil_slave_cover] summary: cover trace: axil_slave_cover/engine_0/trace0.vcd
+SBY  6:13:54 [axil_slave_cover] summary:   reached cover statement axil_slave.c_read_done at axil_slave_props.svh:130.9-130.53 step 3
+SBY  6:13:54 [axil_slave_cover] summary: cover trace: axil_slave_cover/engine_0/trace1.vcd
+SBY  6:13:54 [axil_slave_cover] summary:   reached cover statement axil_slave.c_stalled_r at axil_slave_props.svh:133.9-133.54 step 3
+SBY  6:13:54 [axil_slave_cover] summary: cover trace: axil_slave_cover/engine_0/trace2.vcd
+SBY  6:13:54 [axil_slave_cover] summary:   reached cover statement axil_slave.c_w_before_aw at axil_slave_props.svh:134.9-134.55 step 3
+SBY  6:13:54 [axil_slave_cover] summary: cover trace: axil_slave_cover/engine_0/trace3.vcd
+SBY  6:13:54 [axil_slave_cover] summary:   reached cover statement axil_slave.c_stalled_b at axil_slave_props.svh:132.9-132.54 step 3
+SBY  6:13:54 [axil_slave_cover] summary: cover trace: axil_slave_cover/engine_0/trace4.vcd
+SBY  6:13:54 [axil_slave_cover] summary:   reached cover statement axil_slave.c_write_done at axil_slave_props.svh:129.9-129.53 step 3
+SBY  6:13:54 [axil_slave_cover] summary: and 1 further trace
+SBY  6:13:54 [axil_slave_cover] summary: see axil_slave_cover/PASS for a complete summary
+SBY  6:13:54 [axil_slave_cover] DONE (PASS, rc=0)

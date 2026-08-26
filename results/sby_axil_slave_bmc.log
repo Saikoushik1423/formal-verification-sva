@@ -1,0 +1,80 @@
+SBY 22:05:05 [axil_slave_bmc] Removing directory '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_bmc'.
+SBY 22:05:05 [axil_slave_bmc] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/../rtl/axil_slave.sv' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_bmc/src/axil_slave.sv'.
+SBY 22:05:05 [axil_slave_bmc] Copy '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_props.svh' to '/Users/architjain/vlsi-portfolio/formal-verification-sva/formal/axil_slave_bmc/src/axil_slave_props.svh'.
+SBY 22:05:05 [axil_slave_bmc] engine_0: smtbmc yices
+SBY 22:05:05 [axil_slave_bmc] base: starting process "cd axil_slave_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 22:05:05 [axil_slave_bmc] base: finished (returncode=0)
+SBY 22:05:05 [axil_slave_bmc] prep: starting process "cd axil_slave_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY 22:05:05 [axil_slave_bmc] prep: finished (returncode=0)
+SBY 22:05:05 [axil_slave_bmc] smt2: starting process "cd axil_slave_bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 22:05:05 [axil_slave_bmc] smt2: finished (returncode=0)
+SBY 22:05:05 [axil_slave_bmc] engine_0: starting process "cd axil_slave_bmc; yosys-smtbmc -s yices --presat --unroll --noprogress -t 30  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Solver: yices
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 22:05:05 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 22:05:06 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 22:05:06 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 22:05:06 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 22:05:06 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 22:05:06 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 22:05:06 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 22:05:06 [axil_slave_bmc] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 22:05:06 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assertions in step 12..
+SBY 22:05:06 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assumptions in step 13..
+SBY 22:05:06 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assertions in step 13..
+SBY 22:05:06 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assumptions in step 14..
+SBY 22:05:07 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assertions in step 14..
+SBY 22:05:07 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assumptions in step 15..
+SBY 22:05:07 [axil_slave_bmc] engine_0: ##   0:00:01  Checking assertions in step 15..
+SBY 22:05:07 [axil_slave_bmc] engine_0: ##   0:00:02  Checking assumptions in step 16..
+SBY 22:05:07 [axil_slave_bmc] engine_0: ##   0:00:02  Checking assertions in step 16..
+SBY 22:05:07 [axil_slave_bmc] engine_0: ##   0:00:02  Checking assumptions in step 17..
+SBY 22:05:07 [axil_slave_bmc] engine_0: ##   0:00:02  Checking assertions in step 17..
+SBY 22:05:08 [axil_slave_bmc] engine_0: ##   0:00:02  Checking assumptions in step 18..
+SBY 22:05:08 [axil_slave_bmc] engine_0: ##   0:00:03  Checking assertions in step 18..
+SBY 22:05:08 [axil_slave_bmc] engine_0: ##   0:00:03  Checking assumptions in step 19..
+SBY 22:05:09 [axil_slave_bmc] engine_0: ##   0:00:03  Checking assertions in step 19..
+SBY 22:05:09 [axil_slave_bmc] engine_0: ##   0:00:03  Checking assumptions in step 20..
+SBY 22:05:09 [axil_slave_bmc] engine_0: ##   0:00:04  Checking assertions in step 20..
+SBY 22:05:10 [axil_slave_bmc] engine_0: ##   0:00:05  Checking assumptions in step 21..
+SBY 22:05:10 [axil_slave_bmc] engine_0: ##   0:00:05  Checking assertions in step 21..
+SBY 22:05:11 [axil_slave_bmc] engine_0: ##   0:00:05  Checking assumptions in step 22..
+SBY 22:05:11 [axil_slave_bmc] engine_0: ##   0:00:05  Checking assertions in step 22..
+SBY 22:05:12 [axil_slave_bmc] engine_0: ##   0:00:06  Checking assumptions in step 23..
+SBY 22:05:12 [axil_slave_bmc] engine_0: ##   0:00:06  Checking assertions in step 23..
+SBY 22:05:12 [axil_slave_bmc] engine_0: ##   0:00:07  Checking assumptions in step 24..
+SBY 22:05:13 [axil_slave_bmc] engine_0: ##   0:00:07  Checking assertions in step 24..
+SBY 22:05:14 [axil_slave_bmc] engine_0: ##   0:00:08  Checking assumptions in step 25..
+SBY 22:05:14 [axil_slave_bmc] engine_0: ##   0:00:09  Checking assertions in step 25..
+SBY 22:05:15 [axil_slave_bmc] engine_0: ##   0:00:09  Checking assumptions in step 26..
+SBY 22:05:15 [axil_slave_bmc] engine_0: ##   0:00:10  Checking assertions in step 26..
+SBY 22:05:16 [axil_slave_bmc] engine_0: ##   0:00:11  Checking assumptions in step 27..
+SBY 22:05:17 [axil_slave_bmc] engine_0: ##   0:00:11  Checking assertions in step 27..
+SBY 22:05:17 [axil_slave_bmc] engine_0: ##   0:00:12  Checking assumptions in step 28..
+SBY 22:05:18 [axil_slave_bmc] engine_0: ##   0:00:13  Checking assertions in step 28..
+SBY 22:05:19 [axil_slave_bmc] engine_0: ##   0:00:14  Checking assumptions in step 29..
+SBY 22:05:19 [axil_slave_bmc] engine_0: ##   0:00:14  Checking assertions in step 29..
+SBY 22:05:21 [axil_slave_bmc] engine_0: ##   0:00:16  Status: passed
+SBY 22:05:21 [axil_slave_bmc] engine_0: finished (returncode=0)
+SBY 22:05:21 [axil_slave_bmc] engine_0: Status returned by engine: pass
+SBY 22:05:21 [axil_slave_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:16 (16)
+SBY 22:05:21 [axil_slave_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:15 (15)
+SBY 22:05:21 [axil_slave_bmc] summary: engine_0 (smtbmc yices) returned pass
+SBY 22:05:21 [axil_slave_bmc] summary: engine_0 did not produce any traces
+SBY 22:05:21 [axil_slave_bmc] DONE (PASS, rc=0)

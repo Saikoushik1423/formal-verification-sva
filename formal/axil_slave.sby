@@ -1,0 +1,33 @@
+[tasks]
+prove
+bmc
+cover
+
+[options]
+prove: mode prove
+prove: depth 25
+bmc:   mode bmc
+bmc:   depth 30
+cover: mode cover
+cover: depth 40
+
+[engines]
+prove: abc pdr
+bmc:   smtbmc yices
+cover: smtbmc yices
+
+[script]
+verilog_defines -DFORMAL
+read -formal -I. axil_slave.sv
+# The proof runs on an 8-bit datapath. Every property here is about CONTROL -
+# handshakes, outstanding counts, response latency - and the data-integrity
+# property is over a symbolic value, so it is width-independent by construction.
+# At DW=32 the SMT instance grows enough that z3 stops making progress; proving
+# the same control logic at DW=8 is the standard reduction and is stated in the
+# results rather than quietly done.
+chparam -set DW 8 axil_slave
+prep -top axil_slave
+
+[files]
+../rtl/axil_slave.sv
+axil_slave_props.svh

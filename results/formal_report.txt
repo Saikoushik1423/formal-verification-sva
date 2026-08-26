@@ -1,0 +1,131 @@
+Formal verification results
+==============================================================================
+
+Every line below is taken from SymbiYosys's own output (results/sby_<design>_<task>.log).
+
+design              task        engine        result  method
+------------------------------------------------------------------------------------------------
+rr_arbiter          prove       smtbmc z3     PASS    unbounded (k-induction)
+rr_arbiter          bmc         smtbmc z3     PASS    bounded, explored to step 29
+rr_arbiter          cover       smtbmc z3     PASS    3 cover statement(s) reached
+rr_arbiter          bug         smtbmc z3     FAIL    negative control - MUST find a counterexample  -> a_no_starvation
+rr_arbiter          bug_safety  smtbmc z3     PASS    negative control - safety ALONE still proves on broken RTL
+sync_fifo           prove       smtbmc z3     PASS    unbounded (k-induction)
+sync_fifo           bmc         smtbmc z3     PASS    bounded, explored to step 29
+sync_fifo           cover       smtbmc z3     PASS    4 cover statement(s) reached
+axil_slave          prove       abc pdr       PASS    unbounded (PDR/IC3)
+axil_slave          bmc         smtbmc yices  PASS    bounded, explored to step 29
+axil_slave          cover       smtbmc yices  PASS    6 cover statement(s) reached
+
+11 task(s) gave the required result, 0 did not
+(the 'bug' task is required to FAIL - it runs deliberately broken RTL)
+
+Properties proved
+==============================================================================
+
+round-robin arbiter (rr_arbiter)  --  prove: PASS
+  4 assertions, 3 cover statements
+    assert  a_onehot0
+    assert  a_gnt_needs_req
+    assert  a_work_conserving
+    assert  a_no_starvation
+    cover   c_tracked_granted
+    cover   c_all_requesting
+    cover   c_max_wait
+
+synchronous FIFO (sync_fifo)  --  prove: PASS
+  9 assertions, 4 cover statements
+    assert  a_count_matches
+    assert  a_count_bound
+    assert  a_empty_flag
+    assert  a_full_flag
+    assert  a_no_overflow
+    assert  a_push_full_ignored
+    assert  a_pop_empty_ignored
+    assert  a_tracked_held
+    assert  a_tracked_out
+    cover   c_fill_full
+    cover   c_drain_empty
+    cover   c_tracked_out
+    cover   c_simul_rw
+
+AXI4-Lite register slave (axil_slave)  --  prove: PASS
+  12 assertions, 6 cover statements
+    assert  a_bvalid_stable
+    assert  a_rvalid_stable
+    assert  a_rdata_stable
+    assert  a_wr_depth1
+    assert  a_rd_depth1
+    assert  a_b_has_request
+    assert  a_r_has_request
+    assert  a_no_double_latch
+    assert  a_b_within_3
+    assert  a_r_within_2
+    assert  a_reg_holds
+    assert  a_read_returns
+    cover   c_write_done
+    cover   c_read_done
+    cover   c_tracked_readback
+    cover   c_stalled_b
+    cover   c_stalled_r
+    cover   c_w_before_aw
+
+Cover reachability (non-vacuity)
+==============================================================================
+A property that can only be satisfied vacuously proves nothing, so every
+design carries cover statements for the states its assertions talk about.
+
+rr_arbiter:
+    c_tracked_granted       reached at step 2
+    c_all_requesting        reached at step 2
+    c_max_wait              reached at step 5
+sync_fifo:
+    c_fill_full             reached at step 6
+    c_drain_empty           reached at step 2
+    c_tracked_out           reached at step 3
+    c_simul_rw              reached at step 3
+axil_slave:
+    c_write_done            reached at step 3
+    c_read_done             reached at step 3
+    c_tracked_readback      reached at step 4
+    c_stalled_b             reached at step 3
+    c_stalled_r             reached at step 3
+    c_w_before_aw           reached at step 3
+
+Honest disclaimers
+==============================================================================
+
+1. LIVENESS IS BOUNDED, NOT UNBOUNDED.
+   'a persistent request is eventually granted' is proved in the stronger
+   BOUNDED form - granted within N cycles - using a counter, because that is
+   both provable by k-induction and more useful than an unbounded promise.
+   The unbounded s_eventually form is written out in the *_sva.svh files for
+   a tool with a full SVA frontend, and is NOT what was proved here.
+
+2. THE AXI SLAVE IS PROVED AT DW=8, NOT DW=32.
+   Every property is about control - handshakes, outstanding counts, response
+   latency - and the data-integrity property is over a symbolic value, so it
+   is width-independent by construction. At DW=32 the SMT instance grew large
+   enough that z3 stopped making progress; `chparam -set DW 8` plus the
+   abc/PDR engine proves it in under a second. The reduction is in the .sby.
+
+3. CONCURRENT SVA IS NOT WHAT RAN.
+   Yosys's open-source Verilog frontend rejects `assert property` outright
+   ('syntax error, unexpected @'); full SVA needs the commercial Verific
+   frontend. Everything here is proved with immediate assertions in clocked
+   always blocks - the canonical SymbiYosys form - which is fully expressive
+   for safety and bounded liveness. The concurrent-SVA form of the same
+   properties ships alongside, clearly marked as not compiled.
+
+4. THE PROPERTIES ARE PROVEN TO HAVE TEETH.
+   rr_arbiter's 'bug' task rebuilds the arbiter with +define+INJECT_BUG,
+   which freezes the priority pointer and turns it into a fixed-priority
+   arbiter. Every SAFETY property still passes on that broken design - the
+   grant is still one-hot, still goes to a requester, still work-conserving.
+   Only a_no_starvation fails. A formal run that only proved safety would
+   have signed off a starving arbiter.
+
+5. BMC DEPTH IS FINITE.
+   The bmc tasks explore to a fixed depth and prove nothing beyond it. They
+   are here because they find counterexamples fast; the PROVE tasks are the
+   ones that carry unbounded results, and every design has one that passed.
